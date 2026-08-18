@@ -1,0 +1,7 @@
+interface:
+  display_name: "6AM BBKING 会单"
+  short_description: "核对6AM会议事实与时间线，生成英语A4会单"
+  brand_color: "#004165"
+  default_prompt: "Use $6am-bbking-agenda to validate my current 6AM BBKING meeting facts and timeline, then create and QA one English-first illustrated A4 agenda poster."
+policy:
+  allow_implicit_invocation: true

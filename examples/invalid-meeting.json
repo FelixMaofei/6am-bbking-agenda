@@ -1,0 +1,20 @@
+{
+  "club_name": "6AM BBKING Advanced Toastmasters Club",
+  "meeting_label": "Intentional Invalid Fixture",
+  "meeting_format": "Standard",
+  "date": "2026-09-03",
+  "weekday": "Fri.",
+  "meeting_time": "06:00-07:00",
+  "topic": "Validation Practice",
+  "word_of_day": "Accuracy",
+  "meeting_manager": "Member A",
+  "sections": [
+    {
+      "title": "c",
+      "rows": [
+        {"start": "06:00", "activity": "First Block", "duration": 30, "role_taker": "Member B"},
+        {"start": "06:31", "activity": "Second Block", "duration": 30, "role_taker": "Member C"}
+      ]
+    }
+  ]
+}

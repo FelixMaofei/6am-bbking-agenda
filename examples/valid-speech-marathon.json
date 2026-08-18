@@ -1,0 +1,52 @@
+{
+  "club_name": "6AM BBKING Advanced Toastmasters Club",
+  "meeting_label": "Anonymous Speech Marathon",
+  "meeting_format": "Speech Marathon",
+  "date": "2026-09-10",
+  "weekday": "Thu.",
+  "meeting_time": "06:00-07:05",
+  "expected_minutes": 65,
+  "timezone": "Asia/Shanghai",
+  "topic": "Voices Before Sunrise",
+  "word_of_day": "Momentum",
+  "meeting_manager": "Member M",
+  "mission": "We empower individuals to become more effective communicators and leaders.",
+  "values": "Respect, Integrity, Service and Excellence.",
+  "sections": [
+    {
+      "title": "Opening",
+      "rows": [
+        {"start": "06:00", "activity": "Opening and Functionary Introductions", "duration": 5, "role_taker": "Meeting Team", "owner_required": false}
+      ]
+    },
+    {
+      "title": "Prepared Speeches",
+      "rows": [
+        {"start": "06:05", "activity": "Prepared Speech 1", "details": ["Title: Example One"], "duration": 7, "role_taker": "Member A", "kind": "prepared_speech", "speech_index": 1},
+        {"start": "06:12", "activity": "Prepared Speech 2", "details": ["Title: Example Two"], "duration": 7, "role_taker": "Member B", "kind": "prepared_speech", "speech_index": 2},
+        {"start": "06:19", "activity": "Prepared Speech 3", "details": ["Title: Example Three"], "duration": 7, "role_taker": "Member C", "kind": "prepared_speech", "speech_index": 3},
+        {"start": "06:26", "activity": "Prepared Speech 4", "details": ["Title: Example Four"], "duration": 7, "role_taker": "Member D", "kind": "prepared_speech", "speech_index": 4},
+        {"start": "06:33", "activity": "Prepared Speech 5", "details": ["Title: Example Five"], "duration": 7, "role_taker": "Member E", "kind": "prepared_speech", "speech_index": 5}
+      ]
+    },
+    {
+      "title": "Evaluations",
+      "rows": [
+        {"start": "06:40", "activity": "Prepared Speech Evaluation 1", "duration": 3, "role_taker": "Member F", "kind": "prepared_speech_evaluation", "speech_index": 1},
+        {"start": "06:43", "activity": "Prepared Speech Evaluation 2", "duration": 3, "role_taker": "Member G", "kind": "prepared_speech_evaluation", "speech_index": 2},
+        {"start": "06:46", "activity": "Prepared Speech Evaluation 3", "duration": 3, "role_taker": "Member H", "kind": "prepared_speech_evaluation", "speech_index": 3},
+        {"start": "06:49", "activity": "Prepared Speech Evaluation 4", "duration": 3, "role_taker": "Member I", "kind": "prepared_speech_evaluation", "speech_index": 4},
+        {"start": "06:52", "activity": "Prepared Speech Evaluation 5", "duration": 3, "role_taker": "Member J", "kind": "prepared_speech_evaluation", "speech_index": 5}
+      ]
+    },
+    {
+      "title": "Reports and Closing",
+      "rows": [
+        {"start": "06:55", "activity": "General Evaluation", "duration": 5, "role_taker": "Member K", "role_key": "general_evaluator"},
+        {"start": "07:00", "activity": "Timer's Report", "duration": 2, "role_taker": "Member L", "role_key": "timer"},
+        {"start": "07:02", "activity": "Closing Remarks", "duration": 3, "role_taker": "Member M", "role_key": "president"}
+      ]
+    }
+  ],
+  "footer_note": "Anonymous special-format example — replace before live use"
+}

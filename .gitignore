@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+data/
+output/
+outputs/
+*.pdf
+*.zip
+.env
+.env.*
+credentials/
+private/
+*.key
+*.pem

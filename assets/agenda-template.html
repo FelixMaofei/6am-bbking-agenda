@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>6AM BBKING Agenda</title>
+  <style>
+    :root {
+      --loyal-blue: #004165;
+      --deep-blue: #263449;
+      --true-maroon: #772432;
+      --deep-maroon: #5a2d34;
+      --cool-gray: #a9b2b1;
+      --fair-gray: #f3f5f5;
+      --happy-yellow: #f2df74;
+      --ink: #151a20;
+      --line: #20262d;
+      --paper: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: #d9dddf;
+      color: var(--ink);
+      font-family: Arial, "Source Sans 3", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 18px;
+    }
+
+    .page {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      padding: 4.5mm;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid #111;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 1.8mm;
+    }
+
+    .masthead {
+      min-height: 31mm;
+      display: grid;
+      grid-template-columns: 36mm 1fr 34mm;
+      align-items: stretch;
+      background: linear-gradient(135deg, var(--deep-maroon), var(--true-maroon));
+      color: #fff;
+      border: 1.2px solid var(--line);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3mm;
+      background: rgba(255, 255, 255, 0.04);
+      border-right: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .brand-box img {
+      display: block;
+      max-width: 100%;
+      max-height: 23mm;
+      object-fit: contain;
+    }
+
+    .headline {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.3mm;
+      padding: 3.2mm 4mm;
+      text-align: center;
+    }
+
+    .club-name {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.16;
+      font-weight: 800;
+      letter-spacing: 0.15px;
+    }
+
+    .meeting-line {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5mm;
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+
+    .meeting-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 5mm;
+      padding: 0.7mm 2.3mm;
+      border-radius: 999px;
+      background: var(--happy-yellow);
+      color: #302b15;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .topic-line {
+      font-size: 10.5px;
+      line-height: 1.24;
+      font-weight: 700;
+    }
+
+    .contact-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2mm;
+      padding: 2.5mm;
+      border-left: 1px solid rgba(255, 255, 255, 0.3);
+      text-align: center;
+    }
+
+    .contact-box.hidden { display: none; }
+
+    .contact-label {
+      font-size: 8px;
+      line-height: 1.15;
+      font-weight: 700;
+    }
+
+    .contact-qr {
+      width: 21mm;
+      height: 21mm;
+      padding: 1mm;
+      background: #fff;
+      object-fit: contain;
+      image-rendering: auto;
+    }
+
+    .contact-no-qr {
+      display: flex;
+      width: 23mm;
+      min-height: 14mm;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5mm;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      font-size: 7px;
+      line-height: 1.25;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .contact-box.text-only .contact-label {
+      max-width: 25mm;
+      font-size: 10px;
+      line-height: 1.3;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.25fr 1.8fr 1.1fr;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .meta-item {
+      min-height: 12mm;
+      padding: 1.6mm 2.1mm;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.7mm;
+    }
+
+    .meta-item:last-child { border-right: 0; }
+
+    .meta-label {
+      color: var(--true-maroon);
+      font-size: 7.2px;
+      font-weight: 800;
+      letter-spacing: 0.45px;
+      text-transform: uppercase;
+    }
+
+    .meta-value {
+      font-size: 9px;
+      line-height: 1.23;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .organization-line {
+      margin-top: -1.8mm;
+      padding: 1.1mm 2mm;
+      background: var(--deep-blue);
+      color: #fff;
+      border: 1px solid var(--line);
+      border-top: 0;
+      text-align: center;
+      font-size: 7.8px;
+      font-weight: 700;
+      letter-spacing: 0.25px;
+    }
+
+    .organization-line.hidden { display: none; }
+
+    .ti-strips {
+      display: grid;
+      gap: 0.8mm;
+    }
+
+    .ti-strip {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 1.5mm;
+      min-height: 6.4mm;
+      padding: 1mm 2mm;
+      border: 1px solid var(--line);
+      font-size: 7.9px;
+      line-height: 1.2;
+    }
+
+    .ti-strip b {
+      color: var(--loyal-blue);
+      white-space: nowrap;
+    }
+
+    .agenda-shell {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      border: 1.2px solid var(--line);
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .agenda-table {
+      height: 100%;
+      font-size: 8.4px;
+      line-height: 1.15;
+    }
+
+    .agenda-table col.time { width: 15.5%; }
+    .agenda-table col.activity { width: 55%; }
+    .agenda-table col.duration { width: 10.5%; }
+    .agenda-table col.owner { width: 19%; }
+
+    .agenda-table th,
+    .agenda-table td {
+      border: 1px solid var(--line);
+      padding: 1.05mm 1.25mm;
+      vertical-align: middle;
+    }
+
+    .agenda-table thead th {
+      padding-top: 1.5mm;
+      padding-bottom: 1.5mm;
+      background: var(--deep-blue);
+      color: #fff;
+      font-size: 8.5px;
+      letter-spacing: 0.25px;
+      text-align: center;
+    }
+
+    .agenda-table td.time,
+    .agenda-table td.duration,
+    .agenda-table td.owner {
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .agenda-table td.activity {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .activity-title { font-weight: 700; }
+
+    .activity-detail {
+      display: block;
+      margin-top: 0.5mm;
+      color: #3d4651;
+      font-size: 7.3px;
+      line-height: 1.18;
+      font-weight: 500;
+    }
+
+    .section-row td {
+      padding: 1.25mm 1.5mm;
+      background: #384458;
+      color: #fff;
+      text-align: center;
+      font-size: 8.2px;
+      font-weight: 800;
+      letter-spacing: 0.35px;
+    }
+
+    .timer-card,
+    .support-card {
+      border: 1.2px solid var(--line);
+      background: #fff;
+    }
+
+    .card-title {
+      min-height: 6.2mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1mm 2mm;
+      background: var(--deep-blue);
+      color: #fff;
+      font-size: 8.2px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .timer-table {
+      font-size: 6.8px;
+      line-height: 1.18;
+    }
+
+    .timer-table th,
+    .timer-table td {
+      border: 1px solid var(--line);
+      padding: 1.1mm 1.2mm;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .timer-table th {
+      background: var(--fair-gray);
+      font-weight: 800;
+    }
+
+    .timer-subtitle {
+      display: block;
+      margin-top: 0.4mm;
+      font-size: 5.9px;
+      line-height: 1.12;
+      font-weight: 500;
+      color: #4c535c;
+    }
+
+    .signal-cell {
+      width: 18%;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .signal-cell.green { background: #139447; }
+    .signal-cell.yellow { background: #e3b923; color: #211d0a; }
+    .signal-cell.red { background: #d8322d; }
+
+    .timer-table .timer-bell-row td {
+      border-top: 1.2px solid var(--loyal-blue);
+      background: #eef3f5;
+      color: var(--deep-blue);
+      font-weight: 700;
+    }
+
+    .timer-table .timer-bell-row .signal-cell {
+      background: #dce8ed;
+      color: var(--loyal-blue);
+    }
+
+    .support-grid {
+      display: grid;
+      gap: 1.3mm;
+    }
+
+    .support-card {
+      min-width: 0;
+    }
+
+    .support-body {
+      padding: 1.5mm 1.6mm;
+      font-size: 6.4px;
+      line-height: 1.26;
+      overflow-wrap: anywhere;
+    }
+
+    .officer-list,
+    .pathway-list {
+      display: grid;
+      gap: 0.65mm;
+    }
+
+    .officer-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1mm;
+      padding-bottom: 0.45mm;
+      border-bottom: 1px solid #d7dcdf;
+    }
+
+    .officer-row:last-child { border-bottom: 0; }
+    .officer-role { font-weight: 700; }
+    .officer-name { text-align: right; }
+
+    .pathway-row b {
+      display: inline-block;
+      min-width: 7mm;
+      color: var(--true-maroon);
+    }
+
+    .rules-list {
+      margin: 0;
+      padding-left: 4mm;
+    }
+
+    .rules-list li { margin-bottom: 0.8mm; }
+
+    .feature-en { font-weight: 700; }
+    .feature-zh { margin-top: 1.5mm; color: #3f4a54; }
+
+    .toastmasters-intro { color: #2f3b45; }
+
+    .global-website {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7mm;
+      margin-top: 1.3mm;
+      color: var(--loyal-blue);
+      font-weight: 700;
+    }
+
+    .global-website a {
+      color: inherit;
+      overflow-wrap: anywhere;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+      min-height: 5mm;
+      padding: 0.8mm 1.5mm;
+      border-top: 1px solid var(--cool-gray);
+      color: #4f5961;
+      font-size: 6.2px;
+      line-height: 1.15;
+    }
+
+    .footer strong { color: var(--loyal-blue); }
+
+    .overflow-warning {
+      display: none;
+      position: absolute;
+      z-index: 99;
+      right: 4mm;
+      bottom: 4mm;
+      padding: 2mm 3mm;
+      background: #d60000;
+      color: #fff;
+      border: 2px solid #fff;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .overflow-warning.visible { display: block; }
+    .hidden { display: none !important; }
+
+    @page { size: A4 portrait; margin: 0; }
+
+    @media print {
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        background: #fff;
+      }
+
+      body { padding: 0; }
+
+      .page {
+        border: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" id="page">
+    <header class="masthead">
+      <div class="brand-box" id="brand-box"><img id="brand-logo" alt="Authorized club brand asset" /></div>
+      <div class="headline">
+        <h1 class="club-name" id="club-name"></h1>
+        <div class="meeting-line">
+          <span id="meeting-label"></span>
+          <span class="meeting-pill" id="meeting-format"></span>
+        </div>
+        <div class="topic-line">Topic: <span id="topic"></span></div>
+      </div>
+      <div class="contact-box" id="contact-box">
+        <div class="contact-label" id="contact-label"></div>
+        <img class="contact-qr hidden" id="contact-qr" alt="Current contact QR code" />
+        <div class="contact-no-qr hidden" id="contact-no-qr">No QR supplied<br />Text CTA only</div>
+      </div>
+    </header>
+
+    <section>
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-label">Date</div><div class="meta-value" id="date"></div></div>
+        <div class="meta-item"><div class="meta-label">Time</div><div class="meta-value" id="time"></div></div>
+        <div class="meta-item"><div class="meta-label">Word of the Day</div><div class="meta-value" id="word"></div></div>
+        <div class="meta-item"><div class="meta-label">Meeting Manager</div><div class="meta-value" id="manager"></div></div>
+      </div>
+      <div class="organization-line hidden" id="organization-line"></div>
+    </section>
+
+    <section class="ti-strips" id="ti-strips">
+      <div class="ti-strip"><b>Toastmasters International Mission:</b><span id="mission"></span></div>
+      <div class="ti-strip"><b>Toastmasters International Values:</b><span id="values"></span></div>
+    </section>
+
+    <section class="agenda-shell">
+      <table class="agenda-table">
+        <colgroup>
+          <col class="time" />
+          <col class="activity" />
+          <col class="duration" />
+          <col class="owner" />
+        </colgroup>
+        <thead>
+          <tr><th>Time</th><th>Activities</th><th>Duration</th><th>Role Taker</th></tr>
+        </thead>
+        <tbody id="agenda-body"></tbody>
+      </table>
+    </section>
+
+    <section class="timer-card hidden" id="timer-card">
+      <div class="card-title">Time Rules</div>
+      <table class="timer-table">
+        <thead><tr id="timer-head"><th>Type</th></tr></thead>
+        <tbody id="timer-body"></tbody>
+      </table>
+    </section>
+
+    <section class="support-grid hidden" id="support-grid"></section>
+
+    <footer class="footer">
+      <strong>6AM BBKING</strong>
+      <span id="footer-note"></span>
+      <span id="computed-note"></span>
+    </footer>
+
+    <div class="overflow-warning" id="overflow-warning">LAYOUT OVERFLOW — DO NOT DELIVER</div>
+  </main>
+
+  <script>
+    const AGENDA = __AGENDA_DATA__;
+
+    const byId = (id) => document.getElementById(id);
+    const setText = (id, value) => { byId(id).textContent = value ?? ""; };
+
+    function make(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = text;
+      return node;
+    }
+
+    function renderHeader() {
+      const assets = AGENDA.assets || {};
+      const logo = String(assets.logo_data_uri || "");
+      const masthead = document.querySelector(".masthead");
+      if (logo) {
+        byId("brand-logo").src = logo;
+      } else {
+        byId("brand-box").classList.add("hidden");
+      }
+      setText("club-name", AGENDA.club_name);
+      setText("meeting-label", AGENDA.meeting_label);
+      setText("meeting-format", AGENDA.meeting_format);
+      setText("topic", AGENDA.topic);
+      setText("date", AGENDA.date_display || `${AGENDA.date} (${AGENDA.weekday})`);
+      setText("time", AGENDA.time_display || `${AGENDA.meeting_time} · ${AGENDA.timezone || "Asia/Shanghai"}`);
+      setText("word", AGENDA.word_of_day);
+      setText("manager", AGENDA.meeting_manager);
+      const mission = String(AGENDA.mission || "").trim();
+      const values = String(AGENDA.values || "").trim();
+      if (mission || values) {
+        setText("mission", mission);
+        setText("values", values);
+      } else {
+        byId("ti-strips").classList.add("hidden");
+      }
+
+      const organization = String(AGENDA.organization_line || "").trim();
+      if (organization) {
+        setText("organization-line", organization);
+        byId("organization-line").classList.remove("hidden");
+      }
+
+      const contact = AGENDA.contact || {};
+      const label = String(contact.label || "").trim();
+      const qr = assets.qr_data_uri || "";
+      if (!label && !qr) {
+        byId("contact-box").classList.add("hidden");
+        masthead.style.gridTemplateColumns = logo ? "36mm 1fr" : "1fr";
+        return;
+      }
+      if (!logo) masthead.style.gridTemplateColumns = "1fr 34mm";
+      setText("contact-label", label);
+      if (qr) {
+        byId("contact-qr").src = qr;
+        byId("contact-qr").classList.remove("hidden");
+      } else {
+        byId("contact-box").classList.add("text-only");
+      }
+    }
+
+    function renderAgenda() {
+      const tbody = byId("agenda-body");
+      for (const section of AGENDA.sections) {
+        const posterRows = section.rows.filter((row) => row.visible_on_poster !== false);
+        if (!posterRows.length) continue;
+
+        const sectionRow = make("tr", "section-row");
+        const sectionCell = make("td", "", section.title);
+        sectionCell.colSpan = 4;
+        sectionRow.appendChild(sectionCell);
+        tbody.appendChild(sectionRow);
+
+        for (const row of posterRows) {
+          const tr = make("tr");
+          tr.appendChild(make("td", "time", row.start));
+
+          const activity = make("td", "activity");
+          activity.appendChild(make("div", "activity-title", row.activity));
+          for (const detail of row.details || []) {
+            activity.appendChild(make("span", "activity-detail", detail));
+          }
+          tr.appendChild(activity);
+          tr.appendChild(make("td", "duration", `${row.duration} min`));
+          tr.appendChild(make("td", "owner", row.role_taker || "—"));
+          tbody.appendChild(tr);
+        }
+      }
+    }
+
+    function renderTimerRules() {
+      const timer = AGENDA.timer_rules;
+      if (!timer || !Array.isArray(timer.columns) || !timer.columns.length) return;
+      byId("timer-card").classList.remove("hidden");
+      const head = byId("timer-head");
+      for (const column of timer.columns) {
+        const th = make("th");
+        th.appendChild(make("span", "", column.title));
+        if (column.subtitle) th.appendChild(make("span", "timer-subtitle", column.subtitle));
+        head.appendChild(th);
+      }
+      const body = byId("timer-body");
+      for (const row of timer.rows || []) {
+        const signalClass = String(row.class || "").trim();
+        const tr = make("tr", signalClass === "bell" ? "timer-bell-row" : "");
+        tr.appendChild(make("td", `signal-cell ${signalClass}`, row.signal));
+        for (const value of row.values || []) tr.appendChild(make("td", "", value));
+        body.appendChild(tr);
+      }
+    }
+
+    function makeCard(title) {
+      const card = make("article", "support-card");
+      card.appendChild(make("div", "card-title", title));
+      const body = make("div", "support-body");
+      card.appendChild(body);
+      return { card, body };
+    }
+
+    function renderSupport() {
+      const grid = byId("support-grid");
+      const cards = [];
+
+      if (AGENDA.show_officers && Array.isArray(AGENDA.officers) && AGENDA.officers.length) {
+        const { card, body } = makeCard("6AM BBKING Officers");
+        const list = make("div", "officer-list");
+        for (const officer of AGENDA.officers) {
+          const row = make("div", "officer-row");
+          row.appendChild(make("span", "officer-role", officer.role));
+          row.appendChild(make("span", "officer-name", officer.name));
+          list.appendChild(row);
+        }
+        body.appendChild(list);
+        cards.push(card);
+      }
+
+      if (Array.isArray(AGENDA.pathways) && AGENDA.pathways.length) {
+        const { card, body } = makeCard("Toastmasters Pathways");
+        const list = make("div", "pathway-list");
+        for (const path of AGENDA.pathways) {
+          const row = make("div", "pathway-row");
+          row.appendChild(make("b", "", path.code));
+          row.appendChild(document.createTextNode(`${path.en} / ${path.zh}`));
+          list.appendChild(row);
+        }
+        body.appendChild(list);
+        cards.push(card);
+      }
+
+      if (Array.isArray(AGENDA.meeting_rules) && AGENDA.meeting_rules.length) {
+        const { card, body } = makeCard("Meeting Rules");
+        const list = make("ol", "rules-list");
+        for (const rule of AGENDA.meeting_rules) list.appendChild(make("li", "", rule));
+        body.appendChild(list);
+        cards.push(card);
+      }
+
+      if (AGENDA.club_features && (AGENDA.club_features.en || AGENDA.club_features.zh)) {
+        const { card, body } = makeCard("Features of 6AM BBKING");
+        if (AGENDA.club_features.en) body.appendChild(make("div", "feature-en", AGENDA.club_features.en));
+        if (AGENDA.club_features.zh) body.appendChild(make("div", "feature-zh", AGENDA.club_features.zh));
+        cards.push(card);
+      }
+
+      const toastmastersIntro = String(AGENDA.toastmasters_intro_en || AGENDA.toastmasters_intro_zh || "").trim();
+      const globalWebsite = String(AGENDA.global_website || "").trim();
+      if (toastmastersIntro || globalWebsite) {
+        const { card, body } = makeCard("About Toastmasters International");
+        if (toastmastersIntro) {
+          body.appendChild(make("div", "toastmasters-intro", toastmastersIntro));
+        }
+        if (globalWebsite) {
+          const website = make("div", "global-website");
+          website.appendChild(make("span", "", "Global website:"));
+          const link = make("a", "", globalWebsite);
+          link.href = globalWebsite;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          website.appendChild(link);
+          body.appendChild(website);
+        }
+        cards.push(card);
+      }
+
+      if (!cards.length) return;
+      grid.style.gridTemplateColumns = `repeat(${Math.min(cards.length, 4)}, minmax(0, 1fr))`;
+      for (const card of cards) grid.appendChild(card);
+      grid.classList.remove("hidden");
+    }
+
+    function finalize() {
+      setText("footer-note", AGENDA.footer_note || "English-first morning meeting agenda");
+      const computed = AGENDA.computed || {};
+      setText("computed-note", computed.final_end ? `${computed.total_minutes} min · closes ${computed.final_end}` : "");
+
+      requestAnimationFrame(() => {
+        const page = byId("page");
+        const warning = byId("overflow-warning");
+        const children = [...page.children].filter((node) => node !== warning);
+        const pageBottom = page.getBoundingClientRect().bottom - 1;
+        const overflow = page.scrollHeight > page.clientHeight + 1 || children.some((node) => node.getBoundingClientRect().bottom > pageBottom);
+        if (overflow) warning.classList.add("visible");
+        document.body.dataset.renderReady = "true";
+        document.body.dataset.overflow = overflow ? "true" : "false";
+      });
+    }
+
+    renderHeader();
+    renderAgenda();
+    renderTimerRules();
+    renderSupport();
+    finalize();
+  </script>
+</body>
+</html>

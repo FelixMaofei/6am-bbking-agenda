@@ -1,0 +1,91 @@
+{
+  "club_name": "6AM BBKING Advanced Toastmasters Club",
+  "meeting_label": "QA Demo Meeting",
+  "meeting_format": "Standard",
+  "date": "2026-09-03",
+  "weekday": "Thu.",
+  "meeting_time": "06:00-07:00",
+  "expected_minutes": 60,
+  "timezone": "Asia/Shanghai",
+  "time_display": "6:00-7:00 AM (China Standard Time)",
+  "topic": "Color Outside the Line",
+  "word_of_day": "Fabulous",
+  "meeting_manager": "Confirmed MM",
+  "mission": "We empower individuals to become more effective communicators and leaders.",
+  "values": "Respect, Integrity, Service and Excellence.",
+  "sections": [
+    {
+      "title": "Opening",
+      "rows": [
+        {"start": "06:00", "activity": "Meeting Rules Introduction (SAA)", "duration": 1, "role_taker": "Member A", "role_key": "saa"},
+        {"start": "06:01", "activity": "Opening Remarks (President)", "duration": 2, "role_taker": "Member B", "role_key": "president"},
+        {"start": "06:03", "activity": "TOM (Toastmaster of the Meeting) Introduction", "duration": 1, "role_taker": "Member C", "role_key": "tom"},
+        {"start": "06:04", "activity": "Timer's Introduction", "duration": 1, "role_taker": "Member D", "role_key": "timer"},
+        {"start": "06:05", "activity": "Grammarian's Introduction", "duration": 1, "role_taker": "Member E", "role_key": "grammarian"}
+      ]
+    },
+    {
+      "title": "Table Topics Session",
+      "rows": [
+        {"start": "06:06", "activity": "Colorful Life", "details": ["Table Topics Session"], "duration": 15, "role_taker": "Member C", "role_key": "table_topics_master"}
+      ]
+    },
+    {
+      "title": "Prepared Speech Session",
+      "rows": [
+        {"start": "06:21", "activity": "Prepared Speech 1", "details": ["Title: Example Speech One", "Path: MS | Project: L1 Ice Breaker"], "duration": 7, "role_taker": "Member F", "kind": "prepared_speech", "speech_index": 1},
+        {"start": "06:28", "activity": "Prepared Speech 2", "details": ["Title: Example Speech Two", "Path: PM | Project: L1 Ice Breaker"], "duration": 7, "role_taker": "Member G", "kind": "prepared_speech", "speech_index": 2}
+      ]
+    },
+    {
+      "title": "Evaluation Session",
+      "rows": [
+        {"start": "06:35", "activity": "Table Topics Evaluation", "duration": 5, "role_taker": "Member H", "role_key": "table_topics_evaluator"},
+        {"start": "06:40", "activity": "Prepared Speech Evaluation 1", "duration": 3, "role_taker": "Member I", "kind": "prepared_speech_evaluation", "speech_index": 1},
+        {"start": "06:43", "activity": "Prepared Speech Evaluation 2", "duration": 3, "role_taker": "Member J", "kind": "prepared_speech_evaluation", "speech_index": 2}
+      ]
+    },
+    {
+      "title": "Facilitators' Report and Closing",
+      "rows": [
+        {"start": "06:46", "activity": "Timer's Report", "duration": 2, "role_taker": "Member D", "role_key": "timer"},
+        {"start": "06:48", "activity": "Grammarian's Report", "duration": 3, "role_taker": "Member E", "role_key": "grammarian"},
+        {"start": "06:51", "activity": "Moment of Truth", "duration": 6, "role_taker": "Member K", "role_key": "moment_of_truth"},
+        {"start": "06:57", "activity": "Closing Remarks", "duration": 3, "role_taker": "Member B", "role_key": "president"}
+      ]
+    }
+  ],
+  "timer_rules": {
+    "columns": [
+      {"title": "Speech ≤ 3 mins", "subtitle": "Table Topics & most evaluations"},
+      {"title": "3 mins < Speech ≤ 10 mins", "subtitle": "Most prepared speeches & GE"},
+      {"title": "Speech > 10 mins", "subtitle": "Long speeches & workshops"}
+    ],
+    "rows": [
+      {"signal": "Green Card", "class": "green", "values": ["1 minute left", "2 minutes left", "5 minutes left"]},
+      {"signal": "Yellow Card", "class": "yellow", "values": ["30 seconds left", "1 minute left", "2 minutes left"]},
+      {"signal": "Red Card", "class": "red", "values": ["Time is up", "Time is up", "Time is up"]},
+      {"signal": "Bell", "class": "bell", "values": ["+15 sec", "+30 sec", "+30 sec"]}
+    ]
+  },
+  "show_officers": false,
+  "officers": [],
+  "pathways": [
+    {"code": "DL", "en": "Dynamic Leadership", "zh": "动态领导力"},
+    {"code": "MS", "en": "Motivational Strategies", "zh": "激励策略"},
+    {"code": "PI", "en": "Persuasive Influence", "zh": "有说服力的影响"},
+    {"code": "PM", "en": "Presentation Mastery", "zh": "精通演讲"},
+    {"code": "VC", "en": "Visionary Communication", "zh": "愿景沟通"},
+    {"code": "EH", "en": "Engaging Humor", "zh": "善用幽默"}
+  ],
+  "meeting_rules": [
+    "Example only: confirm current 6AM meeting rules before live use.",
+    "Please keep your microphone muted when you are not speaking.",
+    "Keep handoffs concise so the declared window closes on time."
+  ],
+  "club_features": {
+    "en": "A weekday early-morning online English practice space built around steady participation, feedback and cross-cultural communication.",
+    "zh": "周内晨间线上英语练习场：稳定输出、获得反馈、展开跨文化交流。"
+  },
+  "footer_note": "Anonymous example — replace all meeting facts before live use"
+}
