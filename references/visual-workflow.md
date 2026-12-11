@@ -88,7 +88,7 @@ Copy exact spelling and punctuation from the approved truth. List each poster-vi
 - The validated content block is the only meeting-fact source.
 - Never copy an old agenda's people, issue number, venue, theme, organization line, logo, or QR.
 - Never ask a model to invent a Toastmasters logo or QR.
-- Use only a user-supplied authorized logo and current real QR. If either is distorted, remove it and use a clean local composite or omit it.
+- Use the bundled globe or the organizer’s authorized replacement. Composite the original logo after illustration and use only a current supplied QR.
 - A QR is accepted only when the final exported image scans.
 
 ## Visual QA

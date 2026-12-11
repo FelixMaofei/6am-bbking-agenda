@@ -115,8 +115,8 @@ This field is not a privacy or redaction mechanism. Hidden row text remains embe
 ```
 
 - Relative `logo_image` and `qr_image` paths are resolved from the meeting JSON folder.
-- The builder embeds only user-supplied local logo and QR images into the output HTML as data URIs. Both are optional.
-- This public Skill distributes no official logo binary. If no authorized logo is supplied, the HTML uses a text-only club identity.
+- The HTML embeds the chosen logo and supplied local QR image as data URIs.
+- Omit `logo_image` for the bundled 头马识途 globe, set a path for another authorized image, or set an empty string for a text-only header.
 - Do not use `show_officers: true` without a current roster.
 - Omit uncertain modules instead of printing placeholders in a final agenda.
 

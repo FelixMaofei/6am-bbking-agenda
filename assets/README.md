@@ -2,7 +2,7 @@
 
 `agenda-template.html` is the deterministic A4 fallback used by `scripts/build_agenda.py`.
 
-This public package intentionally includes no Toastmasters logo, member image, or QR code. For a current meeting, place an authorized logo and real QR beside the meeting JSON and reference them with:
+The bundled 头马识途 globe is the default. To use a different authorized image or a QR code, set the local file paths in the meeting JSON.
 
 ```json
 {
@@ -14,4 +14,4 @@ This public package intentionally includes no Toastmasters logo, member image, o
 }
 ```
 
-Relative paths are resolved from the meeting JSON folder and embedded into the generated HTML. If no logo or QR is supplied, the template omits it cleanly. Never generate or redraw either asset.
+The builder resolves explicit paths relative to the meeting JSON and embeds the images in the HTML. An empty `logo_image` selects a text-only header. QR codes are optional.

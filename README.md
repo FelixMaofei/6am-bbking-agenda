@@ -92,7 +92,7 @@ git clone https://github.com/FelixMaofei/6am-bbking-agenda.git .agents/skills/6a
 ## 品牌、隐私与依赖
 
 - 仓库不包含真实会员名单、会议 ID、会议链接、二维码、联系方式、API 凭据或个人本机路径。
-- 仓库不分发 Toastmasters 官方 Logo。使用者可通过 `logo_image` 提供自己有权使用的当前官方素材；未提供时使用文字品牌头部。
+- 新会单默认使用随包提供的「头马识途」彩色地球徽标。`logo_image` 可指定其他获准使用的本地文件，设为空字符串可使用纯文字页眉。
 - Toastmasters International 的名称与标识属于其各自权利人。本项目是社区制作工具，不代表 Toastmasters International 官方背书。
 - 时间线与 HTML 构建需要 Python 3；PNG 转 PDF 另外需要 Pillow（`pip install -r requirements-optional.txt`）。
 - MIT License 只覆盖本仓库原创代码和文档，不授予任何商标或第三方素材权利。

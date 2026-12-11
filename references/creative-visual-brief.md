@@ -20,7 +20,7 @@ Translate only a reference's visual energy and hierarchy. Never copy its people,
 - Professional, clear, warm, confident, and international.
 - Loyal Blue `#004165`, True Maroon `#772432`, Cool Gray `#A9B2B1`, white, and controlled sunrise yellow `#F2DF74` are the anchors.
 - Use modern readable sans-serif typography. Avoid cartoon, handwriting, retro script, decorative technology fonts, neon color, and cheap gradients.
-- This public Skill includes no logo. If the user supplies an authorized official Toastmasters asset, preserve it exactly and give it clear space. Otherwise use a text-only club identity.
+- Use the bundled 头马识途 color globe by default. Preserve its original proportions and clear space, including when another authorized asset is supplied.
 - Never generate or redraw a logo or QR.
 
 ## 6AM Vocabulary

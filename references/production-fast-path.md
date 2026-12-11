@@ -54,7 +54,7 @@ Before drawing, freeze:
 - authorized logo and real QR inclusion or clean omission;
 - true-A4 intent and the fallback for a non-A4 model output.
 
-If no authorized logo is supplied, use a text-only club identity. Never ask the model to invent one.
+Use the bundled 头马识途 globe unless the organizer selects another authorized image or a text-only header.
 
 ## One Image, Then Directed Revision
 

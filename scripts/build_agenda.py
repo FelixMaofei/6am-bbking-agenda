@@ -17,6 +17,7 @@ from typing import Any
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_TEMPLATE = SKILL_ROOT / "assets" / "agenda-template.html"
+DEFAULT_LOGO = SKILL_ROOT / "assets" / "touma-toastmasters-globe-logo-color.png"
 
 UNRESOLVED = {
     "",
@@ -489,7 +490,7 @@ def validate_and_normalize(data: dict[str, Any], source_dir: Path) -> tuple[dict
     if qr_error:
         errors.append(qr_error)
 
-    logo_data, logo_error = resolve_local_image(result.get("logo_image"), source_dir, "logo image")
+    logo_data, logo_error = resolve_local_image(result.get("logo_image", str(DEFAULT_LOGO)), source_dir, "logo image")
     assets["logo_data_uri"] = logo_data
     if logo_error:
         errors.append(logo_error)

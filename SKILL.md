@@ -67,9 +67,9 @@ The HTML builder uses Python 3, has no network dependency, and produces one self
 
 ## Brand Assets and Privacy
 
-This repository intentionally contains no official Toastmasters logo binary, real QR code, member roster, meeting link, meeting ID, or historical member example.
+The package includes the 头马识途 color globe for new agendas. Supply current meeting and contact details separately.
 
-- Use `logo_image` only when the user supplies an authorized current Toastmasters asset. Otherwise keep the text-only club identity.
+- Omit `logo_image` to use the bundled globe. Specify another authorized local file to override it, or use an empty string for a text-only header.
 - Use `contact.qr_image` only when the user supplies the current real QR. Otherwise omit it cleanly.
 - Never generate, redraw, approximate, recolor, stretch, or decorate a Toastmasters logo.
 - Never generate a fake QR code.
